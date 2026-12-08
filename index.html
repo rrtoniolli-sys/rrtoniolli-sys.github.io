@@ -43,6 +43,35 @@
   @media (max-width: 460px) {
     a.play.apk { margin: 12px 0 0; display: block; }
   }
+  .support {
+    margin-top: 34px;
+    padding: 18px;
+    background: #fffdf6;
+    border: 2px solid #17130e;
+    border-radius: 14px;
+  }
+  .support h2 { margin: 0 0 6px; font-size: 19px; }
+  .support p { margin: 0 0 12px; font-size: 14px; }
+  .pix-row { display: flex; gap: 8px; align-items: stretch; }
+  .pix-row code {
+    flex: 1;
+    padding: 10px 12px;
+    background: #f3ead7;
+    border: 1.5px solid #17130e;
+    border-radius: 9px;
+    font-size: 15px;
+    letter-spacing: .5px;
+  }
+  .pix-row button {
+    padding: 10px 16px;
+    border: 1.5px solid #17130e;
+    border-radius: 9px;
+    background: #f5c542;
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
   footer { margin-top: 28px; font-size: 12px; color: #8a7a5d; font-style: italic; }
   footer a { color: #6b5c40; }
 </style>
@@ -54,7 +83,36 @@
   <p>Jogos e experimentos feitos com carinho. O primeiro é uma coleção de palavras cruzadas no estilo Coquetel, com dicas em português, escrita à mão com caneta e níveis de dificuldade.</p>
   <a class="play" href="/palavras-cruzadas/">Jogar Palavras Cruzadas</a>
   <a class="play apk" href="https://github.com/rrtoniolli-sys/palavras-cruzadas/releases/download/v1.0/palavras-cruzadas-1.0.apk">Baixar app Android (APK)</a>
+  <section class="support">
+    <h2>Apoie o projeto</h2>
+    <p>Gostou do jogo? Pagando um café via Pix você ajuda a manter tudo funcionando:</p>
+    <div class="pix-row">
+      <code id="pixKey">61986235060</code>
+      <button id="pixCopy" type="button">Copiar</button>
+    </div>
+  </section>
   <footer>© 2026 cl0udly · <a href="/sobre.html">Sobre</a> · <a href="/privacidade.html">Privacidade</a></footer>
+  <script>
+    document.getElementById("pixCopy").addEventListener("click", function () {
+      var btn = this;
+      var key = document.getElementById("pixKey").textContent.trim();
+      function done() {
+        btn.textContent = "Copiado!";
+        setTimeout(function () { btn.textContent = "Copiar"; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(key).then(done, fallback);
+      } else fallback();
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = key;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        ta.remove();
+      }
+    });
+  </script>
 </main>
 </body>
 </html>
